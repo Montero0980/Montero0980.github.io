@@ -1,0 +1,260 @@
+/* 1. Variables de color (fáciles de cambiar en un solo lugar) */
+:root {
+  --bg-main: #0f172a;      /* Fondo principal oscuro */
+  --bg-card: #1e293b;      /* Fondo de tarjetas y barra superior */
+  --text-main: #f8fafc;    /* Texto principal blanco suave */
+  --text-muted: #94a3b8;   /* Texto secundario gris claro */
+  --accent: #38bdf8;       /* Color de acento (azul cian) */
+  --accent-hover: #0284c7; /* Acento más oscuro al pasar el mouse */
+  --border: #334155;       /* Color de bordes sutiles */
+}
+
+/* 2. Reglas base y reinicio */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* 3. Barra de navegación fija */
+header {
+  position: sticky;
+  top: 0;
+  background-color: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+nav {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--text-main);
+}
+
+#menu-btn {
+  display: none; /* Oculto en computadora, se muestra en celular */
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-size: 1.5rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+#nav-links a {
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+#nav-links a:hover {
+  color: var(--accent);
+}
+
+/* 4. Contenedor principal y secciones */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: var(--accent);
+}
+
+/* 5. Sección Inicio (Hero) */
+#inicio {
+  text-align: center;
+  padding-top: 5rem;
+}
+
+#inicio img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  margin-bottom: 1.2rem;
+  background-color: var(--bg-card);
+}
+
+#inicio h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+#inicio p {
+  max-width: 600px;
+  margin: 0.5rem auto;
+  color: var(--text-muted);
+}
+
+#inicio div {
+  margin-top: 1.8rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Botones reutilizables */
+#inicio div a,
+#contacto > a {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+  background-color: var(--accent);
+  color: var(--bg-main);
+}
+
+#inicio div a:last-child {
+  background-color: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+#inicio div a:hover,
+#contacto > a:hover {
+  opacity: 0.9;
+}
+
+/* 6. Tarjetas de Proyectos */
+#proyectos article {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+#proyectos h3 {
+  margin-bottom: 0.6rem;
+}
+
+#proyectos h3 span {
+  font-size: 0.8rem;
+  font-weight: normal;
+  background-color: var(--border);
+  color: var(--accent);
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  margin-left: 0.5rem;
+}
+
+#proyectos p {
+  color: var(--text-muted);
+  margin-bottom: 0.8rem;
+}
+
+/* 7. Habilidades en etiquetas (pills) */
+#habilidades ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+#habilidades li {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+}
+
+/* 8. Certificaciones y Contacto */
+#certificaciones ul,
+#contacto ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+#certificaciones li {
+  background-color: var(--bg-card);
+  padding: 0.9rem 1.2rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+}
+
+/* 9. Pie de página */
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* 10. Diseño responsivo para celulares */
+@media (max-width: 768px) {
+  #menu-btn {
+    display: block; /* Aparece el botón ☰ */
+  }
+
+  #nav-links {
+    display: none; /* Se oculta la lista hasta que JS agregue la clase .active */
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    gap: 1rem;
+  }
+
+  #nav-links.active {
+    display: flex;
+  }
+
+  #inicio h1 {
+    font-size: 2rem;
+  }
+}
